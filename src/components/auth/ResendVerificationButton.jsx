@@ -12,6 +12,7 @@ export default function ResendVerificationButton({ email }) {
       email,
       callbackURL: `${window.location.origin}/login?verified=1`,
     });
+    if (error) console.error("Resend error:", error);
     setStatus(error ? "error" : "sent");
   };
 

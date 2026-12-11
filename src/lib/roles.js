@@ -1,3 +1,10 @@
+export const ROLES = {
+  ADMIN: "admin",
+  PRODUCT_MANAGER: "product_manager",
+  SELLER: "seller",
+  CUSTOMER: "customer",
+};
+
 export const ROLE_HOME = {
   admin: "/admin",
   product_manager: "/product-manager",
