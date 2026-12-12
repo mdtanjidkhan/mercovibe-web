@@ -12,7 +12,9 @@ const nextConfig = {
       },
     },
   },
- 
+  experimental: {
+    instantInsights: { validationLevel: "manual-warning" },
+  },
 };
 
 export default nextConfig;
