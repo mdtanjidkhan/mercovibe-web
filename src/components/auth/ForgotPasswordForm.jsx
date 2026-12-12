@@ -8,6 +8,7 @@ import { forgotPasswordSchema } from "@/lib/validations/auth";
 import { authClient } from "@/lib/auth-client";
 import AuthCard from "./AuthCard";
 import FormField from "./FormField";
+import Button from "@/components/ui/Button";
 
 export default function ForgotPasswordForm() {
   const [sent, setSent] = useState(false);
@@ -48,13 +49,7 @@ export default function ForgotPasswordForm() {
             <p className="rounded-lg border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{serverError}</p>
           )}
           <FormField label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="h-11 w-full rounded-lg bg-accent font-medium text-white hover:opacity-90 disabled:opacity-60"
-          >
-            {isSubmitting ? "Sending..." : "Send Reset Link"}
-          </button>
+          <Button type="submit" fullWidth loading={isSubmitting}>Send Reset Link</Button>
         </form>
       )}
     </AuthCard>

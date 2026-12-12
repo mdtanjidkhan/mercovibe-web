@@ -10,6 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { getRoleHome } from "@/lib/roles";
 import AuthCard from "./AuthCard";
 import FormField from "./FormField";
+import Button from "@/components/ui/Button";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -83,13 +84,7 @@ export default function LoginForm() {
           <Link href="/forgot-password" className="text-accent hover:underline">Forgot password?</Link>
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="h-11 w-full rounded-lg bg-accent font-medium text-white hover:opacity-90 disabled:opacity-60"
-        >
-          {isSubmitting ? "Logging in..." : "Login"}
-        </button>
+        <Button type="submit" fullWidth loading={isSubmitting}>Login</Button>
       </form>
     </AuthCard>
   );

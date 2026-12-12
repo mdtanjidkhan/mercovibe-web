@@ -1,5 +1,6 @@
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
+import Toaster from "@/components/ui/Toaster";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const bengali = Noto_Sans_Bengali({
@@ -15,7 +16,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${bengali.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

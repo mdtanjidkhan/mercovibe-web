@@ -10,9 +10,30 @@
   --color-warning: #D99A32;
   --color-danger: #D84B4B;
   --font-sans: var(--font-inter), var(--font-bengali), sans-serif;
+  --shadow-card: 0 1px 2px rgba(23, 43, 77, 0.06), 0 1px 3px rgba(23, 43, 77, 0.04);
+  --shadow-pop: 0 8px 24px rgba(23, 43, 77, 0.12);
+}
+
+/* শুধু Light theme */
+:root {
+  color-scheme: light;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
+}
+
+/* Keyboard দিয়ে চললে স্পষ্ট focus দেখা যাবে */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* যাদের animation অসুবিধা করে তাদের জন্য */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

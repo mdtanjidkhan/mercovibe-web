@@ -10,6 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { COUNTRIES } from "@/lib/countries";
 import AuthCard from "./AuthCard";
 import FormField from "./FormField";
+import Button from "@/components/ui/Button";
 
 export default function SignupForm() {
   const router = useRouter();
@@ -79,13 +80,7 @@ export default function SignupForm() {
           {errors.terms && <p className="mt-1 text-sm text-danger">{errors.terms.message}</p>}
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="h-11 w-full rounded-lg bg-accent font-medium text-white hover:opacity-90 disabled:opacity-60"
-        >
-          {isSubmitting ? "Creating account..." : "Create Account"}
-        </button>
+        <Button type="submit" fullWidth loading={isSubmitting}>Create Account</Button>
       </form>
     </AuthCard>
   );

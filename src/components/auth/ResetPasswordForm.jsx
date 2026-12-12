@@ -9,6 +9,7 @@ import { resetPasswordSchema } from "@/lib/validations/auth";
 import { authClient } from "@/lib/auth-client";
 import AuthCard from "./AuthCard";
 import FormField from "./FormField";
+import Button from "@/components/ui/Button";
 
 export default function ResetPasswordForm() {
   const router = useRouter();
@@ -55,13 +56,7 @@ export default function ResetPasswordForm() {
         )}
         <FormField label="New Password" type="password" autoComplete="new-password" error={errors.password?.message} {...register("password")} />
         <FormField label="Confirm Password" type="password" autoComplete="new-password" error={errors.confirmPassword?.message} {...register("confirmPassword")} />
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="h-11 w-full rounded-lg bg-accent font-medium text-white hover:opacity-90 disabled:opacity-60"
-        >
-          {isSubmitting ? "Saving..." : "Reset Password"}
-        </button>
+        <Button type="submit" fullWidth loading={isSubmitting}>Reset Password</Button>
       </form>
     </AuthCard>
   );
