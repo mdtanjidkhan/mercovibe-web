@@ -17,6 +17,7 @@ export default function LoginForm() {
   const searchParams = useSearchParams();
   const verified = searchParams.get("verified") === "1";
   const resetDone = searchParams.get("reset") === "1";
+    const suspended = searchParams.get("suspended") === "1";
   const [serverError, setServerError] = useState("");
 
   const {
@@ -66,6 +67,11 @@ export default function LoginForm() {
         {resetDone && (
           <p className="rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-success">
             Password changed. Please login with your new password.
+          </p>
+        )}
+                {suspended && (
+          <p className="rounded-lg border border-danger/30 bg-danger/5 p-3 text-sm text-danger">
+            Your account has been suspended. Please contact support.
           </p>
         )}
         {serverError && (
