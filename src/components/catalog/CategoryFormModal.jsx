@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
@@ -12,6 +12,7 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
+import ImageUpload from "@/components/ui/ImageUpload";
 
 const emptyValues = {
   name: "",
@@ -19,6 +20,7 @@ const emptyValues = {
   slug: "",
   parentId: "",
   description: "",
+  image: null,
   status: "active",
   sortOrder: 0,
 };
@@ -31,6 +33,7 @@ const valuesFor = (item) =>
         slug: item.slug,
         parentId: item.parentId || "",
         description: item.description || "",
+        image: item.image || null,
         status: item.status,
         sortOrder: item.sortOrder,
       }
@@ -42,6 +45,7 @@ export default function CategoryFormModal({ open, onOpenChange, item }) {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors },
@@ -64,6 +68,7 @@ export default function CategoryFormModal({ open, onOpenChange, item }) {
         name: values.name,
         nameBn: values.nameBn,
         description: values.description,
+        image: values.image,
         parentId: values.parentId || null,
         status: values.status,
         sortOrder: values.sortOrder,
@@ -105,6 +110,20 @@ export default function CategoryFormModal({ open, onOpenChange, item }) {
         className="space-y-4"
         noValidate
       >
+        <Controller
+          name="image"
+          control={control}
+          render={({ field }) => (
+            <ImageUpload
+              label="Image"
+              purpose="category"
+              value={field.value}
+              onChange={field.onChange}
+              error={errors.image?.message}
+              previewClassName="w-40 aspect-[4/3]"
+            />
+          )}
+        />
         <Input label="Name (English)" error={errors.name?.message} {...register("name")} />
         <Input label="Name (Bangla)" error={errors.nameBn?.message} {...register("nameBn")} />
         <Input

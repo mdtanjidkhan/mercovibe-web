@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { passwordRule } from "./auth";
+import { imageField } from "./catalog";
 
 const permissionsField = z.array(z.string()).min(1, "Select at least one permission");
 
@@ -29,4 +30,6 @@ export const officialStoreSchema = z.object({
     .string()
     .trim()
     .refine((v) => v === "" || z.string().email().safeParse(v).success, "Enter a valid email"),
+  logo: imageField,
+  banner: imageField,
 });

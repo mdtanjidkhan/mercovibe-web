@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
@@ -12,8 +12,16 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
+import ImageUpload from "@/components/ui/ImageUpload";
 
-const emptyValues = { name: "", slug: "", description: "", website: "", status: "active" };
+const emptyValues = {
+  name: "",
+  slug: "",
+  description: "",
+  website: "",
+  logo: null,
+  status: "active",
+};
 
 const valuesFor = (item) =>
   item
@@ -22,6 +30,7 @@ const valuesFor = (item) =>
         slug: item.slug,
         description: item.description || "",
         website: item.website || "",
+        logo: item.logo || null,
         status: item.status,
       }
     : emptyValues;
@@ -32,6 +41,7 @@ export default function BrandFormModal({ open, onOpenChange, item }) {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors },
@@ -47,6 +57,7 @@ export default function BrandFormModal({ open, onOpenChange, item }) {
         name: values.name,
         description: values.description,
         website: values.website,
+        logo: values.logo,
         status: values.status,
       };
       if (values.slug) body.slug = values.slug;
@@ -85,6 +96,20 @@ export default function BrandFormModal({ open, onOpenChange, item }) {
         className="space-y-4"
         noValidate
       >
+        <Controller
+          name="logo"
+          control={control}
+          render={({ field }) => (
+            <ImageUpload
+              label="Logo"
+              purpose="brand"
+              value={field.value}
+              onChange={field.onChange}
+              error={errors.logo?.message}
+              previewClassName="w-28 aspect-square"
+            />
+          )}
+        />
         <Input label="Name" error={errors.name?.message} {...register("name")} />
         <Input
           label="Slug"

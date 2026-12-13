@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import CatalogManager from "./CatalogManager";
@@ -8,9 +9,16 @@ const columns = [
   {
     header: "Name",
     cell: (c) => (
-      <div>
-        <p className="font-medium text-navy">{c.name}</p>
-        {c.nameBn && <p className="text-xs text-ink/60">{c.nameBn}</p>}
+      <div className="flex items-center gap-3">
+        {c.image?.url ? (
+          <img src={c.image.url} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+        ) : (
+          <div className="h-10 w-10 shrink-0 rounded-lg bg-surface" />
+        )}
+        <div>
+          <p className="font-medium text-navy">{c.name}</p>
+          {c.nameBn && <p className="text-xs text-ink/60">{c.nameBn}</p>}
+        </div>
       </div>
     ),
   },

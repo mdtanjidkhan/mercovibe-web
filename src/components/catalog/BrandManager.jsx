@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import CatalogManager from "./CatalogManager";
@@ -5,7 +6,19 @@ import BrandFormModal from "./BrandFormModal";
 import StatusBadge from "./StatusBadge";
 
 const columns = [
-  { header: "Name", cell: (b) => <span className="font-medium text-navy">{b.name}</span> },
+  {
+    header: "Name",
+    cell: (b) => (
+      <div className="flex items-center gap-3">
+        {b.logo?.url ? (
+          <img src={b.logo.url} alt="" className="h-10 w-10 shrink-0 rounded-lg object-contain" />
+        ) : (
+          <div className="h-10 w-10 shrink-0 rounded-lg bg-surface" />
+        )}
+        <span className="font-medium text-navy">{b.name}</span>
+      </div>
+    ),
+  },
   { header: "Slug", cell: (b) => <span className="text-ink/70">{b.slug}</span> },
   {
     header: "Website",

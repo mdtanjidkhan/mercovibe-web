@@ -18,11 +18,13 @@ export async function apiFetch(path, { method = "GET", body, query } = {}) {
     });
   }
 
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
+
   const res = await fetch(url, {
     method,
     credentials: "include",
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
+    headers: body && !isForm ? { "Content-Type": "application/json" } : undefined,
+    body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
   });
 
   const json = await res.json().catch(() => null);

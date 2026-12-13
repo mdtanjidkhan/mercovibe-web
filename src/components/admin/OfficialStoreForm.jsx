@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
@@ -15,6 +15,7 @@ import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
 import Skeleton from "@/components/ui/Skeleton";
 import ErrorState from "@/components/ui/ErrorState";
+import ImageUpload from "@/components/ui/ImageUpload";
 
 export default function OfficialStoreForm() {
   const qc = useQueryClient();
@@ -26,12 +27,13 @@ export default function OfficialStoreForm() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isDirty },
   } = useForm({
     resolver: zodResolver(officialStoreSchema),
-    defaultValues: { name: "", description: "", contactEmail: "" },
+    defaultValues: { name: "", description: "", contactEmail: "", logo: null, banner: null },
   });
 
   useEffect(() => {
@@ -40,6 +42,8 @@ export default function OfficialStoreForm() {
         name: store.name,
         description: store.description || "",
         contactEmail: store.contactEmail || "",
+        logo: store.logo || null,
+        banner: store.banner || null,
       });
     }
   }, [store, reset]);
@@ -73,6 +77,35 @@ export default function OfficialStoreForm() {
           <ErrorState description={error.message} onRetry={() => refetch()} />
         ) : (
           <form onSubmit={handleSubmit((v) => save.mutate(v))} className="space-y-4" noValidate>
+            <Controller
+              name="logo"
+              control={control}
+              render={({ field }) => (
+                <ImageUpload
+                  label="Logo"
+                  purpose="store"
+                  value={field.value}
+                  onChange={field.onChange}
+                  error={errors.logo?.message}
+                  previewClassName="w-28 aspect-square"
+                />
+              )}
+            />
+            <Controller
+              name="banner"
+              control={control}
+              render={({ field }) => (
+                <ImageUpload
+                  label="Banner"
+                  purpose="store"
+                  hint="Wide image works best. JPG, PNG or WebP, up to 5 MB."
+                  value={field.value}
+                  onChange={field.onChange}
+                  error={errors.banner?.message}
+                  previewClassName="w-56 aspect-[4/1]"
+                />
+              )}
+            />
             <Input label="Store name" error={errors.name?.message} {...register("name")} />
             <Textarea
               label="Description"
