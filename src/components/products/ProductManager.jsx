@@ -175,11 +175,18 @@ export default function ProductManager({ title = "Products", addHref, editBase }
                           <div className="min-w-0">
                             <p className="max-w-56 truncate font-medium text-navy">{p.name}</p>
                             <p className="text-xs text-ink/60">{p.sku}</p>
+                                                        {p.variantCount > 0 && (
+                              <p className="text-xs text-ink/60">{p.variantCount} variants</p>
+                            )}
                           </div>
                         </div>
                       </TableCell>
                       <TableCell>{p.categoryName || "—"}</TableCell>
                       <TableCell>
+                        {/* <span className="font-medium">{formatMoney(p.salePriceCents)}</span> */}
+                                                {p.variantCount > 0 && (
+                          <span className="mr-1 text-xs text-ink/60">From</span>
+                        )}
                         <span className="font-medium">{formatMoney(p.salePriceCents)}</span>
                         {onSale && (
                           <span className="ml-1 text-xs text-ink/50 line-through">
