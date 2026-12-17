@@ -3,12 +3,13 @@ import MaybeLink from "@/components/ui/MaybeLink";
 import Container from "./Container";
 
 const COLUMNS = [
-  {
+    {
     title: "Shop",
     links: [
-      { label: "Categories", href: "/#categories", ready: true },
-      { label: "Deals", href: "/#deals", ready: true },
-      { label: "New Arrivals", href: "/#new-arrivals", ready: true },
+      { label: "All products", href: "/shop", ready: READY.shopPages },
+      { label: "Categories", href: "/categories", ready: READY.shopPages },
+      { label: "Deals", href: "/deals", ready: READY.shopPages },
+      { label: "New Arrivals", href: "/shop?sort=newest", ready: READY.shopPages },
     ],
   },
   {

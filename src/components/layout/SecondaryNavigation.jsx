@@ -4,10 +4,10 @@ import Container from "./Container";
 
 // Task 11 এ আলাদা পেজ আসলে এই লিংকগুলো বদলাবে
 const ITEMS = [
-  { label: "Categories", href: "/#categories", ready: true },
-  { label: "Deals", href: "/#deals", ready: true },
+  { label: "Categories", href: "/categories", ready: READY.shopPages },
+  { label: "Deals", href: "/deals", ready: READY.shopPages },
   { label: "Best Sellers", href: "/#best-sellers", ready: READY.bestSellers },
-  { label: "New Arrivals", href: "/#new-arrivals", ready: true },
+  { label: "New Arrivals", href: "/shop?sort=newest", ready: READY.shopPages },
 ];
 
 export default function SecondaryNavigation() {

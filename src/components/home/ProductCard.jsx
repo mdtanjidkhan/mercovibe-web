@@ -11,20 +11,21 @@ export default function ProductCard({ product }) {
   return (
     <MaybeLink
       href={`/product/${product.slug}`}
-      ready={READY.shopPages}
+      // ready={READY.shopPages}
+     ready={READY.productPages}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card"
     >
-      <div className="relative aspect-square bg-surface">
+              <div className="relative aspect-[4/5] shrink-0 overflow-hidden bg-surface">
         {product.image ? (
           <img
             src={cldUrl(product.image, 500)}
             alt={product.name}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-top"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-ink/30">
+          <div className="absolute inset-0 flex items-center justify-center text-ink/30">
             <ImageOff className="h-8 w-8" />
           </div>
         )}
@@ -42,7 +43,8 @@ export default function ProductCard({ product }) {
 
       <div className="flex flex-1 flex-col gap-1 p-3">
         <p className="truncate text-xs text-ink/60">{product.storeName}</p>
-        <h3 className="line-clamp-2 text-sm font-medium text-navy">{product.name}</h3>
+        {/* <h3 className="line-clamp-2 text-sm font-medium text-navy">{product.name}</h3> */}
+        <h3 className="line-clamp-2 min-h-10 text-sm font-medium text-navy">{product.name}</h3>
         <div className="mt-auto pt-1">
           {product.hasVariants && <span className="mr-1 text-xs text-ink/60">From</span>}
           <span className="font-semibold text-navy">

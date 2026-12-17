@@ -15,7 +15,7 @@ export default function SearchBar({ className }) {
   const submit = (e) => {
     e.preventDefault();
     const q = text.trim();
-    if (q) router.push(`/shop?search=${encodeURIComponent(q)}`);
+        if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
   };
 
   return (

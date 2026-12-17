@@ -45,7 +45,13 @@ export default function MobileBottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <Tab href="/" label="Home" icon={House} active={pathname === "/"} />
-      <Tab href="/#categories" label="Categories" icon={LayoutGrid} />
+      {/* <Tab href="/#categories" label="Categories" icon={LayoutGrid} /> */}
+            <Tab
+        href="/categories"
+        label="Categories"
+        icon={LayoutGrid}
+        active={pathname.startsWith("/categor")}
+      />
       <Tab href="/account/wishlist" label="Wishlist" icon={Heart} ready={READY.wishlist} />
       <Tab href="/cart" label="Cart" icon={ShoppingCart} ready={READY.cart} />
       <Tab
